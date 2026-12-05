@@ -14,6 +14,18 @@
 
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function(){ dataLayer.push(arguments); };
+  // טעינת גוגל (אדס+אנליטיקס) אחרי שהדף סיים להיטען – כדי שהאתר יופיע מהר בסלולר.
+  // האירועים נשמרים בתור ונשלחים ברגע שהקוד של גוגל נטען, כך ששום המרה לא הולכת לאיבוד.
+  if (!document.querySelector('script[src*="googletagmanager.com/gtag/js"]')) {
+    var loadGtag = function(){
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ADS_ID;
+      document.head.appendChild(s);
+    };
+    if (document.readyState === 'complete') loadGtag();
+    else window.addEventListener('load', loadGtag);
+  }
   gtag('js', new Date());
   gtag('config', ADS_ID, { allow_enhanced_conversions: true });
   if (GA4_ID) gtag('config', GA4_ID);
