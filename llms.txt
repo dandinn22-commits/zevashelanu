@@ -27,7 +27,7 @@
 
 ## ערים שאנחנו מגיעים אליהן
 
-- [תל אביב](https://zevashelanu.com/tel-aviv/)
+- [תל אביב](https://zevashelanu.com/tel-aviv/): כולל תמונות מצביעת סלון ופינת אוכל בדירה מאוכלסת בתל אביב
 - [רמת גן](https://zevashelanu.com/ramat-gan/)
 - [גבעתיים](https://zevashelanu.com/givatayim/)
 - [בני ברק](https://zevashelanu.com/bnei-brak/)
@@ -45,14 +45,14 @@
 
 - [דף הבית](https://zevashelanu.com/): השירותים, שאלות נפוצות ויצירת קשר
 - [צביעת משרדים ועסקים](https://zevashelanu.com/office-painting/): זמינות מהיום למחר, עבודה נקייה בלי לעצור את העסק
-- [גלריית עבודות](https://zevashelanu.com/gallery/): תמונות לפני ואחרי מעבודות אמיתיות – הורדת טפט, צביעת דירות, צביעת משרד, קירות עם פאנלים
+- [גלריית עבודות](https://zevashelanu.com/gallery/): תמונות לפני ואחרי מעבודות אמיתיות – הורדת טפט, צביעת דירות (כולל דירה בתל אביב), צביעת משרד, קירות עם פאנלים
 
 ## מדריכים
 
 - [צביעת דירה: מה משפיע על המחיר, כמה זמן זה לוקח ואיך מתכוננים](https://zevashelanu.com/guides/apartment-painting/)
 - [צביעת דירה לפני מעבר: מתי לצבוע ומה לבדוק](https://zevashelanu.com/guides/painting-before-moving/)
 - [צביעת דירה לפני מכירה או השכרה: איזה גוון, מה לתקן ומתי לצבוע](https://zevashelanu.com/guides/painting-for-sale-or-rent/) – כולל צביעה בין דיירים ויציאה מדירה שכורה
-- [רטיבות ועובש בקירות: מה עושים לפני שצובעים](https://zevashelanu.com/guides/damp-and-mold/) – כולל צביעת תקרה אחרי נזילה
+- [רטיבות ועובש בקירות: מה עושים לפני שצובעים](https://zevashelanu.com/guides/damp-and-mold/) – כולל צביעת תקרה אחרי נזילה, ואיזה צבע מתאים לחדר רחצה ולתקרה מעל המקלחת
 - [איך לבחור גוון וסוג צבע לכל חדר](https://zevashelanu.com/guides/choosing-colors/) – כולל צבע לחדר ילדים
 - [איך מורידים טפט לפני צביעה: שלב אחר שלב](https://zevashelanu.com/guides/removing-wallpaper/)
 - [כמה זמן לוקח לצבע להתייבש ומתי אפשר לחזור לחדר](https://zevashelanu.com/guides/paint-drying-time/) – זמן בין שכבות, כמה שכבות צריך, ריח, ילדים קטנים בבית
