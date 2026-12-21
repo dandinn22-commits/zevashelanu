@@ -36,12 +36,34 @@
     window.fromAds = sessionStorage.getItem('from_ads') === '1';
   } catch(e) { window.fromAds = false; }
 
+
+  // ===== פיקסל של מטא (פייסבוק ואינסטגרם) =====
+  // נטען אחרי שהדף סיים להיטען, כמו הקוד של גוגל. אין התנגשות: לגוגל יש gtag ו-dataLayer, ולמטא יש fbq.
+  var META_PIXEL_ID = '30305914058992918';
+  if (META_PIXEL_ID && !window.fbq) {
+    var n = window.fbq = function(){ n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+    if (!window._fbq) window._fbq = n;
+    n.push = n; n.loaded = true; n.version = '2.0'; n.queue = [];
+    fbq('init', META_PIXEL_ID);
+    fbq('track', 'PageView');
+    var loadPixel = function(){
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://connect.facebook.net/en_US/fbevents.js';
+      document.head.appendChild(s);
+    };
+    if (document.readyState === 'complete') loadPixel();
+    else window.addEventListener('load', loadPixel);
+  }
+  var META_EVENTS = { form: 'Lead', call: 'Contact', whatsapp: 'Contact' };
+
   var GA4_EVENTS = { form: 'generate_lead', call: 'click_call', whatsapp: 'click_whatsapp' };
 
   window.trackConversion = function(kind){
     try {
       if (LABELS[kind]) gtag('event', 'conversion', { send_to: ADS_ID + '/' + LABELS[kind] });
       if (GA4_ID) gtag('event', GA4_EVENTS[kind] || kind, { page_path: location.pathname });
+      if (window.fbq && META_EVENTS[kind]) fbq('track', META_EVENTS[kind], { content_name: kind });
     } catch(e) {}
   };
 
