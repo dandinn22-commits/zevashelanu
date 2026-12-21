@@ -1515,3 +1515,17 @@ html{scroll-padding-top:52px;}
 .gal-item.wide{aspect-ratio:16/9;}
 .panel-grid .gal-item:first-child{grid-column:1/-1;}
 @media (max-width:640px){.panel-grid{grid-template-columns:1fr;gap:10px;}}
+
+/* מחשב: כפתורי פעולה קבועים עם טקסט, כולל הצעת מחיר */
+@media (min-width:641px){
+  .sticky-actions{left:22px;bottom:22px;gap:10px;align-items:stretch;}
+  .sticky-actions .sticky-btn{
+    width:auto;height:52px;border-radius:14px;padding:0 20px;gap:10px;justify-content:flex-start;
+    font-family:'Rubik',sans-serif;font-weight:800;font-size:16px;
+  }
+  .sticky-actions .sticky-btn:hover{transform:translateY(-2px);}
+  .sticky-actions .sticky-btn svg{width:22px;height:22px;flex-shrink:0;}
+  .sticky-actions .sticky-label{display:inline;}
+  .whatsapp-btn{color:#fff;}
+  .quote-sticky-btn{display:flex !important;order:-1;background:var(--yellow);color:var(--ink);border:2px solid var(--yellow-dark);box-shadow:0 8px 20px rgba(237,179,7,0.45);}
+}
