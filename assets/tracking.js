@@ -59,11 +59,25 @@
 
   var GA4_EVENTS = { form: 'generate_lead', call: 'click_call', whatsapp: 'click_whatsapp' };
 
+  // מונע ספירה כפולה: לחיצה על טלפון או ווטסאפ נספרת פעם אחת בלבד בכל ביקור.
+  // (מי שלוחץ שוב ושוב על הטלפון נספר פעם אחת. טופס נספר בכל שליחה אמיתית, ולא ברענון דף התודה.)
+  function firstInVisit(key){
+    try {
+      if (sessionStorage.getItem('conv_' + key)) return false;
+      sessionStorage.setItem('conv_' + key, '1');
+    } catch(e) {}
+    return true;
+  }
+
   window.trackConversion = function(kind){
     try {
+      if (kind !== 'form' && !firstInVisit(kind)) return;
       if (LABELS[kind]) gtag('event', 'conversion', { send_to: ADS_ID + '/' + LABELS[kind] });
       if (GA4_ID) gtag('event', GA4_EVENTS[kind] || kind, { page_path: location.pathname });
-      if (window.fbq && META_EVENTS[kind]) fbq('track', META_EVENTS[kind], { content_name: kind });
+      // במטא טלפון וווטסאפ הם אותו אירוע (יצירת קשר), ולכן נספר פעם אחת בביקור גם אם לחצו על שניהם
+      if (window.fbq && META_EVENTS[kind] && (kind === 'form' || firstInVisit('meta_contact'))) {
+        fbq('track', META_EVENTS[kind], { content_name: kind });
+      }
     } catch(e) {}
   };
 
