@@ -215,3 +215,12 @@
       document.body.classList.remove('high-contrast');
     }
   });
+
+/* מחשב: כפתורי הפעולה הקבועים מוסתרים כל עוד החלק העליון (עם הטופס) על המסך */
+(function(){
+  var hero=document.querySelector('.hero'), bar=document.querySelector('.sticky-actions');
+  if(!hero||!bar||!('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function(e){
+    bar.classList.toggle('hero-visible', e[0].isIntersecting);
+  },{threshold:0.35}).observe(hero);
+})();

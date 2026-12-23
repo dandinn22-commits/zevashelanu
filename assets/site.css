@@ -1515,3 +1515,39 @@ html{scroll-padding-top:52px;}
 .gal-item.wide{aspect-ratio:16/9;}
 .panel-grid .gal-item:first-child{grid-column:1/-1;}
 @media (max-width:640px){.panel-grid{grid-template-columns:1fr;gap:10px;}}
+
+/* מחשב: כפתורי פעולה קבועים עם טקסט, כולל הצעת מחיר */
+@media (min-width:641px){
+  .sticky-actions{left:22px;bottom:22px;gap:10px;align-items:stretch;}
+  .sticky-actions .sticky-btn{
+    width:auto;height:52px;border-radius:14px;padding:0 20px;gap:10px;justify-content:flex-start;
+    font-family:'Rubik',sans-serif;font-weight:800;font-size:16px;
+  }
+  .sticky-actions .sticky-btn:hover{transform:translateY(-2px);}
+  .sticky-actions .sticky-btn svg{width:22px;height:22px;flex-shrink:0;}
+  .sticky-actions .sticky-label{display:inline;}
+  .whatsapp-btn{color:#fff;}
+  .quote-sticky-btn{display:flex !important;order:-1;background:var(--yellow);color:var(--ink);border:2px solid var(--yellow-dark);box-shadow:0 8px 20px rgba(237,179,7,0.45);}
+}
+
+/* מחשב: חלק עליון בשני טורים – הטקסט מימין והטופס משמאל, כדי שהטופס ייראה במסך הראשון */
+@media (min-width:1024px){
+  .hero{min-height:auto;}
+  .hero-inner{
+    display:grid;grid-template-columns:minmax(0,1fr) 440px;column-gap:56px;
+    max-width:1180px;margin:0 auto;padding:30px 32px 56px;align-items:center;justify-items:center;
+  }
+  .hero-inner > *{grid-column:1;}
+  .hero-inner > .form-card{grid-column:2;grid-row:1 / span 7;margin:0;align-self:center;max-width:440px;}
+  .hero .logo-wrap{width:120px;height:120px;margin-bottom:18px;box-shadow:0 8px 0 var(--yellow-dark),0 16px 26px rgba(20,24,26,0.4);}
+  .hero .logo-wrap img{width:116px;height:116px;}
+  .hero h1{font-size:clamp(40px,4vw,54px);}
+  .hero-sub{margin-top:16px;}
+  .hero-cta-row{margin-top:18px;}
+  .hero-cta-row .btn-brush.fill{display:none;}
+  .hero .scroll-cue{display:none;}
+}
+@media (min-width:1024px){
+  .sticky-actions{transition:opacity .25s ease, transform .25s ease;}
+  .sticky-actions.hero-visible{opacity:0 !important;transform:translateY(20px) !important;pointer-events:none;}
+}
