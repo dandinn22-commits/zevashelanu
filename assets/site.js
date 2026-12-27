@@ -153,9 +153,9 @@
       prevBtn.classList.toggle('hidden', hideNav);
       nextBtn.classList.toggle('hidden', hideNav);
       dotsWrap.classList.toggle('hidden', hideNav);
-      var vc = visibleCount();
-      var pct = (100 / vc) * index;
-      track.style.transform = 'translateX(-' + pct + '%)';
+      /* מרחק אמיתי בין כרטיסים, כולל הרווח ביניהם */
+      var step = total > 1 ? Math.abs(cards[1].offsetLeft - cards[0].offsetLeft) : 0;
+      track.style.transform = 'translateX(' + (step * index) + 'px)';
       var dots = dotsWrap.children;
       for(var i=0;i<dots.length;i++){
         dots[i].classList.toggle('active', i === index);
@@ -170,6 +170,22 @@
       index = (index - 1) < 0 ? maxIndex() : index - 1;
       update();
     });
+
+    /* החלקה באצבע: ימינה = הבא, שמאלה = הקודם */
+    var startX = null, startY = 0;
+    track.addEventListener('touchstart', function(e){
+      startX = e.touches.length === 1 ? e.touches[0].clientX : null;
+      startY = e.touches[0].clientY;
+    }, {passive:true});
+    track.addEventListener('touchend', function(e){
+      if(startX === null) return;
+      var dx = e.changedTouches[0].clientX - startX;
+      var dy = e.changedTouches[0].clientY - startY;
+      startX = null;
+      if(Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      index += dx > 0 ? 1 : -1;
+      update();
+    }, {passive:true});
 
     var resizeTimer;
     window.addEventListener('resize', function(){
