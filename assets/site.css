@@ -1562,7 +1562,7 @@ footer .footer-social a{display:inline-flex;align-items:center;min-height:44px;p
 footer .footer-social a:hover,footer .footer-social a:focus-visible{background:var(--yellow);border-color:var(--yellow);color:var(--ink);}
 
 /* חלק עליון חדש בדף הבית */
-.home-bar{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;padding:8px 16px;font-family:'Rubik',sans-serif;font-weight:800;font-size:21px;color:var(--ink);}
+.home-bar{text-decoration:none;display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;padding:8px 16px;font-family:'Rubik',sans-serif;font-weight:800;font-size:21px;color:var(--ink);}
 .home-bar img{width:52px;height:52px;border-radius:50%;}
 .hero-v2 .hero-sub,.hero-v2 .hero-cta-row,.hero-v2 .call-float,.hero-v2 .form-wa,.hero-v2 .scroll-cue{display:none;}
 .hero-v2 .hero-veil{background:rgba(20,24,26,.68);}
