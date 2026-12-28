@@ -1588,3 +1588,9 @@ footer .footer-social a:hover,footer .footer-social a:focus-visible{background:v
 }
 body:has(.home-bar){padding-top:0;}
 @media (max-width:640px){.hero-v2{padding-top:0;}}
+
+/* כיתוב לעבודה: סוג העבודה והעיר */
+.work-card{flex-wrap:wrap;}
+.work-caption{flex:0 0 100%;color:var(--ink);text-align:center;padding:6px 8px 4px;font-size:16px;line-height:1.4;}
+.work-caption strong{display:block;font-family:'Rubik',sans-serif;font-weight:700;}
+.work-caption span{display:block;font-size:15px;color:var(--ink-soft);}
