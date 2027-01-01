@@ -69,21 +69,27 @@
           '" target="_blank" rel="noopener">לשלוח לנו את הפרטים בווטסאפ</a> או להתקשר ל־<a href="tel:0537479284" dir="ltr">053-747-9284</a>.';
         errBox.hidden = false;
       }
+      // הליד נשלח לשני מקומות במקביל: הגיליון של העסק ומייל (שירות חיצוני, לפעמים איטי).
+      // מספיק שאחד מהם קיבל את הפרטים כדי לעבור לדף התודה. השני ממשיך להישלח ברקע (keepalive).
+      // הודעת שגיאה מוצגת רק אם שניהם נכשלו, או אם אף אחד לא ענה תוך 12 שניות.
       var timer = setTimeout(failure, 12000);
+      var pending = 2;
+      function sent(){ clearTimeout(timer); success(); }
+      function notSent(){ if (--pending === 0) { clearTimeout(timer); failure(); } }
+      var src = window.leadSource || '';
 
-      if (BACKUP_ENDPOINT) {
-        try {
-          fetch(BACKUP_ENDPOINT, { method: 'POST', mode: 'no-cors', keepalive: true,
-            body: new URLSearchParams({ name: name, phone: phone, source: source + (window.fromAds ? ' – גוגל אדס' : ''), page: location.pathname }) });
-        } catch(err) {}
-      }
+      try {
+        fetch(BACKUP_ENDPOINT, { method: 'POST', mode: 'no-cors', keepalive: true,
+          body: new URLSearchParams({ name: name, phone: phone, source: source + (src ? ' – ' + src : ''), page: location.pathname }) })
+          .then(sent, notSent);
+      } catch(err) { notSent(); }
 
       // form-urlencoded = בקשה "פשוטה" בלי preflight, ולכן keepalive עובד בכל הדפדפנים
       var body = new URLSearchParams({
         'שם': name,
         'טלפון': phone,
         'טופס': source,
-        'מקור': window.fromAds ? 'גוגל אדס' : 'אתר / חיפוש רגיל',
+        'מקור': src || 'אתר / חיפוש רגיל',
         'עמוד': location.pathname,
         _subject: 'ליד חדש מהאתר – ' + name + ' ' + phone,
         _template: 'table',
@@ -94,10 +100,10 @@
         fetch(LEAD_ENDPOINT, { method: 'POST', keepalive: true, headers: {'Accept': 'application/json'}, body: body })
           .then(function(r){ return r.json(); })
           .then(function(res){
-            clearTimeout(timer);
-            if (res && (res.success === true || res.success === 'true')) success(); else failure();
-          }, function(){ clearTimeout(timer); failure(); });
-      } catch(err) { clearTimeout(timer); failure(); }
+            if (res && (res.success === true || res.success === 'true')) sent(); else notSent();
+          })
+          .catch(notSent);
+      } catch(err) { notSent(); }
     });
   }
 

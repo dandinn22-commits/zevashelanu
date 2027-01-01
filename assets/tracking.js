@@ -12,6 +12,24 @@
     whatsapp: '03htCLzkxZQdEKWE_epE'  // לחיצה על ווטסאפ
   };
 
+  // זיהוי מבקר שהגיע ממודעה בגוגל אדס או במטא (נשמר לכל הביקור, גם במעבר בין עמודים)
+  window.leadSource = '';
+  try {
+    var qs = location.search;
+    if (/[?&](gclid|gbraid|wbraid)=/.test(qs)) sessionStorage.setItem('lead_source', 'גוגל אדס');
+    else if (/[?&]utm_source=(fb|ig|facebook|instagram|meta)(&|$)/i.test(qs) && /[?&]utm_medium=(paid|paid_social|paidsocial|cpc|ads?)(&|$)/i.test(qs)) sessionStorage.setItem('lead_source', 'מטא ממומן');
+    else if (/[?&]utm_medium=cpc/.test(qs)) sessionStorage.setItem('lead_source', 'גוגל אדס');
+    window.leadSource = sessionStorage.getItem('lead_source') || '';
+  } catch(e) {}
+
+  // ביקורים של בעל העסק לא נספרים: נכנסים פעם אחת בכל מכשיר לכתובת zevashelanu.com/?own=1
+  // ביטול: zevashelanu.com/?own=0
+  try {
+    if (/[?&]own=1(&|$)/.test(location.search)) localStorage.setItem('own_visit', '1');
+    if (/[?&]own=0(&|$)/.test(location.search)) localStorage.removeItem('own_visit');
+    if (localStorage.getItem('own_visit') === '1') { window.trackConversion = function(){}; return; }
+  } catch(e) {}
+
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function(){ dataLayer.push(arguments); };
   // טעינת גוגל (אדס+אנליטיקס) אחרי שהדף סיים להיטען – כדי שהאתר יופיע מהר בסלולר.
@@ -30,11 +48,6 @@
   gtag('config', ADS_ID, { allow_enhanced_conversions: true });
   if (GA4_ID) gtag('config', GA4_ID);
 
-  // זיהוי מבקר שהגיע ממודעה בגוגל אדס (נשמר לכל הביקור, גם במעבר בין עמודים)
-  try {
-    if (/[?&](gclid|gbraid|wbraid)=|[?&]utm_medium=cpc/.test(location.search)) sessionStorage.setItem('from_ads', '1');
-    window.fromAds = sessionStorage.getItem('from_ads') === '1';
-  } catch(e) { window.fromAds = false; }
 
 
   // ===== פיקסל של מטא (פייסבוק ואינסטגרם) =====
@@ -84,7 +97,7 @@
   function logClick(kind){
     if (!CLICK_LOG) return;
     try {
-      var data = new URLSearchParams({ type: 'click', kind: kind, page: location.pathname + (window.fromAds ? ' – גוגל אדס' : '') });
+      var data = new URLSearchParams({ type: 'click', kind: kind, page: location.pathname + (window.leadSource ? ' – ' + window.leadSource : '') });
       if (navigator.sendBeacon) navigator.sendBeacon(CLICK_LOG, data);
       else fetch(CLICK_LOG, { method: 'POST', mode: 'no-cors', keepalive: true, body: data });
     } catch(e) {}
